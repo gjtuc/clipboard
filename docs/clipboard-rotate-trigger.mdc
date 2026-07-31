@@ -1,0 +1,54 @@
+---
+description: Cursor에서 클립보드/클립보드 켜줘만 입력하면 클립보드 로테이션 앱 기동
+alwaysApply: true
+---
+
+# 클립보드 로테이션 — 암시적 시작 트리거
+
+## 이 PC = 슬롯 클립보드 순환 앱
+
+GC 파이프라인·Trading UI(8766)·Link UI(8765)와 **별개**다.  
+`클립보드` / `클립보드 켜줘` 등은 **항상** `clipboard_rotate` 앱을 뜻한다.
+
+---
+
+사용자가 **맥락 없이** 아래만 보내면, 별도 확인 없이 **클립보드 로테이션**을 연다.
+
+## 트리거 (비한정)
+
+`클립보드`, `클립보드 켜줘`, `클립보드 켜`, `clipboard`, `clipboard rotate`, `로테이션 클립보드` (짧은 한·두 단어)
+
+## 즉시 할 일
+
+1. 아래를 **한 번** 실행 (이미 떠 있으면 기존 창만 앞으로).
+   **절대 금지:** `cmd /c`, `cmd.exe /c`, `>nul`, `2>nul`
+
+   **권장:**
+   ```bash
+   cd "/c/Users/user/Desktop/.cursor/clipboard_rotate" && PYTHONUNBUFFERED=1 python -u clipboard_launch.py
+   ```
+
+   (`clipboard_rotate.py` GUI. 의존성: `pyperclip` — 없으면 `pip install -r requirements.txt` 안내 후 중단.)
+
+2. 실패 시 `logs/clipboard_launch.log` (단계 L*) 확인.
+
+3. 사용자에게: **창이 열렸는지**, 경로 `Desktop\.cursor\clipboard_rotate\` 안내.  
+   사용법 한 줄: 슬롯 체크 → 로테이션 ON → Ctrl+V로 순환.
+
+## 하지 않을 것
+
+- "무엇을 도와드릴까요?" **되묻지 않음** (트리거만 온 경우).
+- **GC / Trading / Link** 실행 — 이 트리거와 무관.
+
+## 예외 — 트리거가 아님
+
+- 슬롯 로직·버그 수정·단축키 변경 등 **구체적 기술 요청**이 함께 있으면 그 요청 우선.
+- `트레이딩` / `trading` / `매매` → trading-ui-trigger.mdc
+- `link` / `링크` → link-ui-trigger.mdc
+- `시작해` / `작업해` → gc-pipeline-start.mdc
+
+## 수동 실행 (참고)
+
+- 폴더: `C:\Users\user\Desktop\.cursor\clipboard_rotate\`
+- `start.bat` 또는 `python clipboard_launch.py`
+- 데이터: 같은 폴더 `slots.json`
